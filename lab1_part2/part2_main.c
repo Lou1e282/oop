@@ -46,16 +46,23 @@ int  main (int argc, char** argv)
 
 int get_sample_num(char* in_arr){
    // determine the sample number by counting space
+   if (!in_arr) return 0;
    int i = 1;
    int sample_num = 0; 
+
+   // skip leading spaces
+   if (in_arr[i] == '"') i++;
+   while (in_arr[i] == ' ') i++;
+   // empty arr
+   if (in_arr[i] == '\0' || in_arr[i] == '"') return 0;
+
+   // traverse
    while(in_arr[i] != '"' && in_arr[i] != '\0'){
-      if(in_arr[i] == ' '){
-         sample_num++; 
-      } 
-      i++; 
+      if(in_arr[i] == ' ') sample_num++;
+      i++;  
    }
 
-   return sample_num; 
+   return sample_num+1; 
 }
 
 void get_samples(char* in_arr, int num_sample, double* sample){
@@ -84,6 +91,7 @@ void get_samples(char* in_arr, int num_sample, double* sample){
 
 double get_mean(double* sample, int n){
    // compute the mean value of input array (sample), given its length (n)
+   if (sample == NULL || n <= 0) return 0.0; 
     double sum = 0.0;
     for (int i = 0; i < n; i++){
       sum += sample[i];
@@ -94,12 +102,16 @@ double get_mean(double* sample, int n){
 
 double get_second_moment(double* sample1, double* sample2, double mean1, double mean2, int n){
    // compute the second moment of two input arrays (sample1 and sample2), given their mean values (mean1 and mean2) and the length (n)
-   double var = 0.0; 
+   if (sample1 == NULL || sample2 == NULL || n <= 0) return 0.0; 
+   double acc = 0.0; 
+
    for (int i = 0; i < n; i++){
-      var += ((sample1[i] - mean1) * (sample1[i] - mean1) + (sample2[i] - mean2) * (sample2[i] - mean2));
+      double d1 = sample1[i] - mean1;
+      double d2 = sample2[i] - mean2; 
+      acc += d1*d2; 
    }
 
-   return var / (mean1 + mean2); 
+   return acc / (n-1); 
 }
 
 

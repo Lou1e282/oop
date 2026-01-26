@@ -1,5 +1,6 @@
 Louie Shen 3880455884
 
+Part1
 
 Write a command sequence to make a directory called “backup” underneath the current directory, then copy all the files in the current directory to “backup”
 
@@ -25,3 +26,10 @@ By using command line, how could you check the version of
 the OS: $ lsb_release -a
 gcc, g++: $ gcc --version
 python: $ python3 --version
+
+Part2
+
+Compiled with cmd: "gcc -std=c11 -O2 -Wall -Wextra part2_main.c -o part2" on windows locally.
+
+Part3
+Added fix to subprocess print to eliminate extra printings. 
