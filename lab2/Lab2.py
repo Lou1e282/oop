@@ -86,7 +86,6 @@ def main():
 
     # Output product
     A.multiply(B).write_matrix("output_Q3.txt")
-
-
+    
 if __name__ == "__main__":
     main()
